@@ -13,6 +13,9 @@ BASE_URL = os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1")
 MODEL = os.environ.get("LLM_MODEL", "llama3.2")
 API_KEY = os.environ.get("LLM_API_KEY", "")
 
+import asyncio
+JEDA_TIRUAN = float(os.environ.get("JEDA_TIRUAN", "0"))
+
 app = FastAPI(title="API Ringkas")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"], allow_methods=["*"], allow_headers=["*"])
 
@@ -68,6 +71,7 @@ async def tanya_llm(sistem: str, isi: str) -> Ringkasan:
 @app.post("/ringkas", response_model=Ringkasan)
 async def ringkas(data: TeksIn):
     if MODE == "tiruan":
+        await asyncio.sleep(JEDA_TIRUAN)
         return Ringkasan(
             poin=[
                 "Pengumuman ini berisi informasi kegiatan kampus.",
